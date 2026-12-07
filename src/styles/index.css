@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================
+   GLOBAL BASE — everything here is stuff Tailwind utility
+   classes genuinely can't express on their own (native
+   pseudo-elements, @keyframes, reduced-motion overrides).
+   All component-level styling now lives inline in the JSX
+   as Tailwind classes — tokens.css and components.css are
+   no longer imported/needed.
+========================================================= */
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#FAFAF8] overflow-x-hidden;
+  }
+
+  ::selection {
+    background: #15171b;
+    color: #fafaf8;
+  }
+
+  :focus-visible {
+    outline: 2px solid #3b4cca;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* ---- entrance / exit animations ----
+   Used via Tailwind arbitrary values, e.g.
+   animate-[fadeSlideIn_0.3s_ease-out]
+   animate-[fadeSlideOut_0.2s_ease-in_forwards]
+   (CenterColumn.jsx, Outscreen.jsx, ManualWizard.jsx) */
+@keyframes fadeSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeSlideOut {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+
+/* ---- scrollbars (no Tailwind utility for these) ---- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d3d3cc;
+  border-radius: 4px;
+}
+
+/* ---- reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
